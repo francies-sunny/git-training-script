@@ -1,0 +1,71 @@
+<transactioncolumncustomfield scriptid="custcol_jj_rb_bin_map">
+  <accesslevel>2</accesslevel>
+  <aidescription></aidescription>
+  <applyformatting>F</applyformatting>
+  <colbuild>F</colbuild>
+  <colexpense>F</colexpense>
+  <colexpensereport>F</colexpensereport>
+  <colgrouponinvoices>F</colgrouponinvoices>
+  <colinventoryadjustment>F</colinventoryadjustment>
+  <colitemfulfillment>F</colitemfulfillment>
+  <colitemfulfillmentorder>F</colitemfulfillmentorder>
+  <colitemreceipt>T</colitemreceipt>
+  <colitemreceiptorder>F</colitemreceiptorder>
+  <coljournal>F</coljournal>
+  <colkititem>F</colkititem>
+  <colopportunity>F</colopportunity>
+  <colpackingslip>F</colpackingslip>
+  <colpickingticket>F</colpickingticket>
+  <colprintflag>F</colprintflag>
+  <colpurchase>F</colpurchase>
+  <colreturnform>F</colreturnform>
+  <colsale>F</colsale>
+  <colstorewithgroups>F</colstorewithgroups>
+  <coltransferorder>F</coltransferorder>
+  <defaultchecked>F</defaultchecked>
+  <defaultselection></defaultselection>
+  <defaultvalue></defaultvalue>
+  <description>Stores the Item Receipt line's bin mapping as JSON. Automatically populated by the RapidBridge inbound write RESTlet; never edit manually.
+
+V2 format: {"v":2,"h":936,"g":940,"l":{"LOT-B":[[10,0,941],[4,0,942]]}}. "h" and "g" define default hold and good bins. "l" stores lot/serial-specific mappings using uppercase inventory names. Each entry is [quantity,holdBin,goodBin]; 0 means use the line-level bin. If any row of a lot differs, store all rows for that lot.
+
+Legacy v1 mappings, including [hold,good] pairs, remain supported.
+
+Release bin resolution priority: payload, this field, then location default GOOD BIN. Refuse unmatched quantities rather than guessing.
+
+Read once per Item Receipt when initializing the release ledger. Subsequent releases use the ledger.
+
+Maximum size: 4000 characters. Never truncate. Reject oversized mappings with BIN_MAP_TOO_LARGE.</description>
+  <displayheight>4</displayheight>
+  <displaytype>LOCKED</displaytype>
+  <displaywidth></displaywidth>
+  <dynamicdefault></dynamicdefault>
+  <encryptatrest>F</encryptatrest>
+  <fieldtype>TEXTAREA</fieldtype>
+  <help>Stores the Item Receipt line's bin mapping as JSON. Automatically populated by the RapidBridge inbound write RESTlet; never edit manually.
+
+V2 format: {"v":2,"h":936,"g":940,"l":{"LOT-B":[[10,0,941],[4,0,942]]}}. "h" and "g" define default hold and good bins. "l" stores lot/serial-specific mappings using uppercase inventory names. Each entry is [quantity,holdBin,goodBin]; 0 means use the line-level bin. If any row of a lot differs, store all rows for that lot.
+
+Legacy v1 mappings, including [hold,good] pairs, remain supported.
+
+Release bin resolution priority: payload, this field, then location default GOOD BIN. Refuse unmatched quantities rather than guessing.
+
+Read once per Item Receipt when initializing the release ledger. Subsequent releases use the ledger.
+
+Maximum size: 4000 characters. Never truncate. Reject oversized mappings with BIN_MAP_TOO_LARGE.</help>
+  <isformula>F</isformula>
+  <ismandatory>F</ismandatory>
+  <label>Bin / Lot Map</label>
+  <linktext></linktext>
+  <maxlength></maxlength>
+  <maxvalue></maxvalue>
+  <minvalue></minvalue>
+  <onparentdelete></onparentdelete>
+  <searchlevel>2</searchlevel>
+  <selectrecordtype></selectrecordtype>
+  <showhierarchy>F</showhierarchy>
+  <sourcefilterby></sourcefilterby>
+  <sourcefrom></sourcefrom>
+  <sourcelist></sourcelist>
+  <storevalue>T</storevalue>
+</transactioncolumncustomfield>

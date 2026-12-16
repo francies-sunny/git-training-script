@@ -1,0 +1,22 @@
+<restlet scriptid="customscript_jj_rl_rb_write">
+  <description>RapidBridge inbound API - the Middleware calls NetSuite. Item Receipt, Item Fulfilment, and the identifier call that completes the two-call protocol.</description>
+  <isinactive>F</isinactive>
+  <name>JJ RB RL Inbound API</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <notifyuser>F</notifyuser>
+  <scriptfile>[/SuiteApps/com.bscstechnologyinc.rapidbridge/Master Scripts/jj_rl_rb_write.js]</scriptfile>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_jj_rl_rb_write">
+      <allemployees>F</allemployees>
+      <allpartners>F</allpartners>
+      <allroles>F</allroles>
+      <audslctrole>[scriptid=customrole_jj_rapidbridge_integration]</audslctrole>
+      <isdeployed>T</isdeployed>
+      <loglevel>DEBUG</loglevel>
+      <status>RELEASED</status>
+      <title>JJ RB RL Inbound API</title>
+    </scriptdeployment>
+  </scriptdeployments>
+</restlet>

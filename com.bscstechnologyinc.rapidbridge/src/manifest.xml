@@ -1,0 +1,32 @@
+<manifest projecttype="SUITEAPP">
+  <publisherid>com.bscstechnologyinc</publisherid>
+  <projectid>rapidbridge</projectid>
+  <projectname>Rapid Bridge - NetSuite to Track Trace Integration</projectname>
+  <projectversion>1.0.0</projectversion>
+  <frameworkversion>1.0</frameworkversion>
+  <dependencies>
+    <features>
+      <feature required="false">ASSEMBLIES</feature>
+      <feature required="true">LOCATIONS</feature>
+      <feature required="false">EXPREPORTS</feature>
+      <feature required="false">ADVRECEIVING</feature>
+      <feature required="false">MULTILOCINVT</feature>
+      <feature required="false">CRM</feature>
+      <feature required="false">INVENTORY</feature>
+      <feature required="false">EXTREMELIST</feature>
+      <feature required="false">RECEIVABLES</feature>
+      <feature required="false">MAILMERGE</feature>
+      <feature required="true">CUSTOMRECORDS</feature>
+      <feature required="true">SUBSIDIARIES</feature>
+      <feature required="false">PAYABLES</feature>
+      <feature required="true">BINMANAGEMENT</feature>
+      <feature required="false">WEBSERVICES</feature>
+      <feature required="true">SERVERSIDESCRIPTING</feature>
+      <feature required="false">OPPORTUNITIES</feature>
+      <feature required="false">JOBS</feature>
+      <feature required="false">ADVANCEDJOBS</feature>
+      <feature required="false">ACCOUNTING</feature>
+      <feature required="false">WORKORDERS</feature>
+    </features>
+  </dependencies>
+</manifest>
