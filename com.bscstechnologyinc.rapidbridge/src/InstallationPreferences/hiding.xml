@@ -1,10 +1,19 @@
-<!-- This file is used for hiding the content of your SuiteApp when deploying to a NetSuite account. -->
-<!-- The configuration below hides all content except for the files and objects specified under the apply tag. Use the commented lines as examples. -->
-<!-- This configuration is only applied when the "Apply Installation Preferences" option is provided through SuiteCloud SDK. Otherwise this file is ignored. -->
+<!-- RapidBridge installation preference: HIDING -->
+<!-- Applied only when deploying with the "Apply Installation Preferences" option. Ignored otherwise. -->
+<!-- Policy: hide the source by default. Two files MUST stay visible - see below. -->
+<!--   NetSuite does not allow a client script file to be hidden, and a client script's library -->
+<!--   dependencies are fetched by the browser, so they cannot be hidden either. -->
+<!--   jj_cs_rb_forms.js is a ClientScript and it loads ../Common/jj_rb_core, so both are UNHIDE. -->
+<!--   The remaining 8 files (jj_rb_io, jj_rb_sync, jj_rb_txn and the 5 server entry points) are hidden. -->
+<!-- Caveat: in a hidden file, Error.stack no longer returns a trace. jj_rb_io.js line 1062 uses -->
+<!--   (e && e.stack) || message, so it degrades to the message rather than failing. -->
 <!-- For more information, see https://system.netsuite.com/app/help/helpcenter.nl?fid=section_1515950176.html -->
 
 <preference type="HIDING" defaultAction="HIDE">
     <apply action="UNHIDE">
-        <!-- <path>~/FileCabinet/SuiteApps/xxx.xxx.xxx/MyScript.js</path> -->
+        <!-- ClientScript - cannot be hidden (NetSuite validation error since 2024.1). -->
+        <path>~/FileCabinet/SuiteApps/com.bscstechnologyinc.rapidbridge/Master Scripts/jj_cs_rb_forms.js</path>
+        <!-- Loaded by the client script above, so the browser must be able to fetch it. -->
+        <path>~/FileCabinet/SuiteApps/com.bscstechnologyinc.rapidbridge/Common/jj_rb_core.js</path>
     </apply>
 </preference>

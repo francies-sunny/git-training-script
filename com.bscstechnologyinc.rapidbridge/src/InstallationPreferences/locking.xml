@@ -1,11 +1,21 @@
-<!-- This file is used for locking the content of your SuiteApp when deploying to a NetSuite account. -->
-<!-- The configuration below locks all content except for the files and objects specified under the apply tag. Use the commented lines as examples. -->
-<!-- This configuration is only applied when the "Apply Installation Preferences" option is provided through SuiteCloud SDK. Otherwise this file is ignored. -->
+<!-- RapidBridge installation preference: LOCKING -->
+<!-- Applied only when deploying with the "Apply Installation Preferences" option. Ignored otherwise. -->
+<!-- Policy: lock everything the SuiteApp owns, with one deliberate exception. -->
+<!--   Custom lists MUST be locked: jj_rb_core.js resolves list values by DISPLAY TEXT at runtime -->
+<!--   (see LIST/STATUS/TRY/SYNCTYPE/OPERATION in Common/jj_rb_core.js). A customer renaming or -->
+<!--   deleting a value silently breaks every write to that field. -->
+<!--   Custom record types stay locked too: the definition and original field IDs are protected, -->
+<!--   while customers can still create, edit and delete record INSTANCES (config rows, sync logs). -->
+<!--   Script deployments are not lockable, so customers keep control of status, log level and audience. -->
+<!-- Not lockable in this project and therefore unaffected by the default: the 24 othercustomfield -->
+<!--   objects (Address / Bin / Location fields) and the 5 subtab objects. -->
 <!-- For more information, see https://system.netsuite.com/app/help/helpcenter.nl?fid=section_1543865613.html -->
 
 <preference type="LOCKING" defaultAction="LOCK">
     <apply action="UNLOCK">
-        <!-- <object>custcontenttype_myobject</object> -->
-        <!-- <path>~/FileCabinet/SuiteApps/xxx.xxx.xxx/MyScript.js</path> -->
+        <!-- The integration role is the audience of both RESTlets. Permission needs vary by account
+             (custom segments, subsidiary restrictions, customer-side customizations), and nothing in
+             the SuiteApp reads the role, so locking it would only create support load. -->
+        <object>customrole_jj_rapidbridge_integration</object>
     </apply>
 </preference>

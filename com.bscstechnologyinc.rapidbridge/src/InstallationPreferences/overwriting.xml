@@ -1,31 +1,100 @@
-<!-- This file is used for overwriting or preserving the objects in your SuiteApp when deploying to a NetSuite account. -->
-<!-- This configuration is only applied when the "Apply Installation Preferences" option is provided through SuiteCloud SDK. Otherwise this file is ignored. -->
+<!-- RapidBridge installation preference: OVERWRITING -->
+<!-- Applied only when deploying with the "Apply Installation Preferences" option. Ignored otherwise. -->
+<!-- Controls what a NEW VERSION of the SuiteApp does to data already in the target account. -->
 <!-- For more information, see https://system.netsuite.com/app/help/helpcenter.nl?fid=section_160751417871.html -->
 
 <preference type="OVERWRITING">
-    <!-- SCRIPT DEPLOYMENTS -->
-    <!-- The configuration below overwrites all scriptdeployments except for the ones specified with the action tag PRESERVE. -->
-    <!-- <scriptdeployments defaultAction="OVERWRITE">
-            <scriptdeployment scriptid="customscript_user_event_example.customdeploy_ue_example" action="PRESERVE" />
-    </scriptdeployments> -->
 
-    <!-- CUSTOM RECORD TYPES -->
-    <!-- The configuration below preserves all instances of customrecord_type_example except for the ones with the action tag OVERWRITE. -->
-    <!-- <customrecordtypes>
-        <customrecordtype scriptid="customrecord_type_example">
-            <instances defaultAction="PRESERVE">
-                <instance scriptid="customrecord_instance_example" action="OVERWRITE" />
-            </instances>
-        </customrecordtype>
-    </customrecordtypes> -->
+    <!-- SCRIPT DEPLOYMENTS - PRESERVE.
+         Every deployment in this build ships status=RELEASED and loglevel=DEBUG. Overwriting on
+         upgrade would reset whatever the customer has tuned (log level, status, audience, the
+         disabled customdeploy_jj_cs_rb_config). To push a deployment change in a later version,
+         set action="OVERWRITE" on that one deployment.
+         Note: defaultAction applies to ALL script deployments in the SuiteApp, not just one script. -->
+    <scriptdeployments defaultAction="PRESERVE"/>
 
-    <!-- CUSTOM LISTS -->
-    <!-- The configuration below overwrites all customvalues of customlist_example except for the ones with the action tag PRESERVE. -->
-    <!-- <customlists>
-        <customlist scriptid="customlist_example">
-            <customvalues defaultAction="OVERWRITE">
-                <customvalue scriptid="customlist_value_example" action="PRESERVE" />
-            </customvalues>
+    <!-- CUSTOM LIST VALUES - OVERWRITE.
+         These lists are vendor-owned enums, and jj_rb_core.js resolves them by display text. The
+         publisher must stay able to correct or extend a value on upgrade; a divergent value in a
+         customer account is a bug, not a customization. -->
+    <customlists>
+        <customlist scriptid="customlist_jj_rb_attempt_outcome">
+            <customvalues defaultAction="OVERWRITE"/>
         </customlist>
-    </customlists> -->
+        <customlist scriptid="customlist_jj_rb_attempt_trigger">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_bin_property">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_content_type">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_direction">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_doc_err">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_eligibility">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_env_label">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_error_class">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_fulfil_exception">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_http_method">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_if_create_status">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_line_err">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_log_role">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_operation">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_recon_method">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_recon_reason">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_recon_status">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_saleable_unit">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_sync_status">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_sync_type">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_try_result">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_txn_type">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+        <customlist scriptid="customlist_jj_rb_verify_status">
+            <customvalues defaultAction="OVERWRITE"/>
+        </customlist>
+    </customlists>
+
+    <!-- CUSTOM RECORD TYPE INSTANCES - intentionally omitted.
+         This project ships no <instances> blocks (verified: zero across all 112 objects), so there
+         is nothing for a customrecordtypes preference to act on. Add one only if a future version
+         seeds reference data (e.g. RapidBridge Dosage Form rows). -->
+
 </preference>

@@ -269,7 +269,7 @@
       <isparent>F</isparent>
       <label>API Secret</label>
       <linktext></linktext>
-      <maxlength>36</maxlength>
+      <maxlength></maxlength>
       <maxvalue></maxvalue>
       <minvalue></minvalue>
       <onparentdelete></onparentdelete>
@@ -1237,7 +1237,7 @@
       <checkspelling>F</checkspelling>
       <defaultchecked>F</defaultchecked>
       <defaultselection></defaultselection>
-      <defaultvalue>{&quot;Each&quot;:&quot;1&quot;,&quot;Ampoule&quot;:&quot;2&quot;,&quot;Bottle&quot;:&quot;3&quot;,&quot;Box&quot;:&quot;4&quot;,&quot;Case&quot;:&quot;5&quot;,&quot;Container&quot;:&quot;6&quot;,&quot;Carton&quot;:&quot;7&quot;,&quot;Dozen&quot;:&quot;8&quot;,&quot;Gross&quot;:&quot;9&quot;,&quot;Kit&quot;:&quot;10&quot;,&quot;Ounce&quot;:&quot;11&quot;,&quot;Percent&quot;:&quot;12&quot;,&quot;Piece&quot;:&quot;13&quot;,&quot;Pallet&quot;:&quot;14&quot;,&quot;Package&quot;:&quot;15&quot;,&quot;Shelf Package&quot;:&quot;16&quot;,&quot;Syringe&quot;:&quot;17&quot;,&quot;Unit&quot;:&quot;18&quot;,&quot;Vial&quot;:&quot;19&quot;}</defaultvalue>
+      <defaultvalue>Each=1;Ampoule=2;Bottle=3;Box=4;Case=5;Container=6;Carton=7;Dozen=8;Gross=9;Kit=10;Ounce=11;Percent=12;Piece=13;Pallet=14;Package=15;Shelf Package=16;Syringe=17;Unit=18;Vial=19</defaultvalue>
       <description>JSON map of Saleable Unit to the TrackTraceRX pack size type id.</description>
       <displayheight>6</displayheight>
       <displaytype>NORMAL</displaytype>

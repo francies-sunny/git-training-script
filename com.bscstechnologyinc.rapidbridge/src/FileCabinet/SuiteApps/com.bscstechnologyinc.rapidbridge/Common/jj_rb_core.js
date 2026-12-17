@@ -1783,15 +1783,40 @@ define(['N/search', 'N/record'],
     const parsePackSizeMap = (raw) => {
       const out = {};
       if (!raw) return out;
+      const text = String(raw).trim();
+      if (!text) return out;
       let src = null;
-      try { src = JSON.parse(String(raw)); }
-      catch (e) {
-        log.error({ title: 'RB-CORE-007 parsePackSizeMap', details: (e && e.message) || String(e) });
-        return out;
-      }
-      if (!src || typeof src !== 'object' || Array.isArray(src)) {
-        log.error({ title: 'RB-CORE-008 parsePackSizeMap', details: 'Expected {"Each":"1","Case":"5"}; got ' + String(raw).slice(0, 120) });
-        return out;
+
+      if (text.charAt(0) === '{') {
+        // JSON form. Still accepted so configurations entered before the pair
+        // form existed keep working, and for anyone who prefers JSON.
+        try { src = JSON.parse(text); }
+        catch (e) {
+          log.error({ title: 'RB-CORE-007 parsePackSizeMap', details: (e && e.message) || String(e) });
+          return out;
+        }
+        if (!src || typeof src !== 'object' || Array.isArray(src)) {
+          log.error({ title: 'RB-CORE-008 parsePackSizeMap', details: 'Expected Each=1;Case=5 or {"Each":"1","Case":"5"}; got ' + text.slice(0, 120) });
+          return out;
+        }
+      } else {
+        // Pair form: Each=1;Case=5. This is what the field ships with as its
+        // Default Value. JSON cannot be a NetSuite default: NetSuite reads a
+        // curly brace in a Default Value as a field tag and tries to resolve
+        // the contents as a field id, which fails the custom field creation.
+        // Newlines separate pairs as well as semicolons, so a map pasted one
+        // unit per line parses too.
+        src = {};
+        text.split(/[;\n\r]+/).forEach((pair) => {
+          const t = pair.trim();
+          if (!t) return;
+          const eq = t.indexOf('=');
+          if (eq < 1) {
+            log.error({ title: 'RB-CORE-008 parsePackSizeMap', details: 'Expected Unit=id; got ' + t.slice(0, 60) });
+            return;
+          }
+          src[t.slice(0, eq)] = t.slice(eq + 1);
+        });
       }
       Object.keys(src).forEach((k) => {
         const v = src[k];
