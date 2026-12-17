@@ -27,6 +27,7 @@
       <feature required="false">ADVANCEDJOBS</feature>
       <feature required="false">ACCOUNTING</feature>
       <feature required="false">WORKORDERS</feature>
+      <feature required="false">MULTILANGUAGE</feature>
     </features>
   </dependencies>
 </manifest>

@@ -34,9 +34,24 @@ define(['N/search', 'N/record'],
       FULFIL_EXCEPTION: 'customlist_jj_rb_fulfil_exception'
     });
 
+    /**
+     * RETIRED FIELDS. clientCode, staleMinutes and retryMaxAge were removed from
+     * this map. Their custom fields still exist on the configuration record with
+     * displaytype HIDDEN, so the script ids and any stored data survive; they are
+     * simply no longer read. Every key here becomes a search COLUMN in
+     * config.get(), so a retired key costs a column on every call and invites
+     * someone to wire it up by mistake.
+     *
+     * Also hidden on the record, and never in this map: storageArea, heldHours,
+     * pollEnabled, pollWindow, watermark, transfer, crossSubOnly.
+     *
+     * TO RE-ENABLE ONE: put the key back in this map AND set that field's
+     * displaytype to NORMAL in customrecord_jj_rb_config.xml. Doing only one of
+     * the two leaves either a dead column or an unreadable field.
+     */
     const CFG = Object.freeze({
       active: 'custrecord_jj_rb_cf_active', subsidiary: 'custrecord_jj_rb_cf_subsidiary',
-      clientCode: 'custrecord_jj_rb_cf_client_code', domain: 'custrecord_jj_rb_cf_domain',
+      domain: 'custrecord_jj_rb_cf_domain',
       version: 'custrecord_jj_rb_cf_version', secret: 'custrecord_jj_rb_cf_secret',
       authHeader: 'custrecord_jj_rb_cf_auth_header',
       contentType: 'custrecord_jj_rb_cf_content_type',
@@ -50,11 +65,9 @@ define(['N/search', 'N/record'],
       useAddress: 'custrecord_jj_rb_cf_use_address',
       syncInactive: 'custrecord_jj_rb_cf_sync_inactive',
       inactiveMethod: 'custrecord_jj_rb_cf_inactive_method',
-      staleMinutes: 'custrecord_jj_rb_cf_stale_minutes',
       maxRetries: 'custrecord_jj_rb_cf_max_retries',
       retryBase: 'custrecord_jj_rb_cf_retry_base',
       retryCeiling: 'custrecord_jj_rb_cf_retry_ceiling',
-      retryMaxAge: 'custrecord_jj_rb_cf_retry_max_age',
       capture: 'custrecord_jj_rb_cf_capture',
       payloadCap: 'custrecord_jj_rb_cf_payload_cap',
       killswitch: 'custrecord_jj_rb_cf_killswitch',

@@ -469,6 +469,11 @@ define(['N/https', 'N/record', 'N/search', 'N/runtime', './jj_rb_core'],
       v[L.success] = (o.outcome === C.OUTCOME.SUCCESS);
 
       v[L.units] = remainingUnits();
+      // Always written, never gated on the capture preference: the value is
+      // already redacted and is a few hundred bytes, unlike the payload
+      // bodies that preference exists to control.
+      if (logRec.redactedHeaders)
+        v[L.headers] = util.clip(JSON.stringify(logRec.redactedHeaders), 3900);
       if (o.httpStatus !== undefined) v[L.httpStatus] = o.httpStatus;
       if (o.errorClass) v[L.errorClass] = lid(C.LIST.errorClass, o.errorClass);
       if (o.errorCode) v[L.errorCode] = util.clip(o.errorCode, 60);
@@ -802,10 +807,19 @@ define(['N/https', 'N/record', 'N/search', 'N/runtime', './jj_rb_core'],
       } catch (e) { log.error({ title: 'RB-IO-016 closeNeedsReview', details: e }); }
     };
 
-    /** Exponential back-off with a ceiling. */
+    /**
+     * Exponential back-off with a ceiling.
+     *
+     * THE FALLBACKS HERE MUST EQUAL THE DEFAULTS ON THE CONFIGURATION RECORD.
+     * They did not: the record and its help text said 30s and 14400s, this
+     * said 60s and 3600s. A NEW configuration row is created with the record's
+     * default and an EXISTING row with the field cleared falls through to
+     * this one, so the same "unset" state produced two different retry curves
+     * and the field told the implementer something untrue either way.
+     */
     const backoff = (attempts, cfg) => {
-      const base = Number(cfg && cfg.retryBase) || 60;
-      const ceiling = Number(cfg && cfg.retryCeiling) || 3600;
+      const base = Number(cfg && cfg.retryBase) || 30;
+      const ceiling = Number(cfg && cfg.retryCeiling) || 14400;
       const secs = Math.min(base * Math.pow(2, Math.max(0, attempts - 1)), ceiling);
       return new Date(Date.now() + secs * 1000);
     };
@@ -927,7 +941,11 @@ define(['N/https', 'N/record', 'N/search', 'N/runtime', './jj_rb_core'],
       const { entry, unit, cfg } = o;
       const ok = o.outcome === C.OUTCOME.SUCCESS;
       const status = o.status || (ok ? C.STATUS.CLOSED_SUCCESS : C.STATUS.OPEN_REVIEW);
-      const isOpen = String(status).indexOf('Open') === 0;
+      // Membership, not a prefix test. C.OPEN_STATUSES is the list the
+      // find-open-main query uses, so the checkbox and the query can never
+      // disagree. A prefix test on 'Open' fails silently the day a status
+      // label is reworded, and the row drops out of every worklist.
+      const isOpen = C.OPEN_STATUSES.indexOf(status) !== -1;
       try {
         const rec = record.create({ type: C.REC.LOG });
         // The DIRECTION is the caller's, not a constant. A write lands under
@@ -970,7 +988,7 @@ define(['N/https', 'N/record', 'N/search', 'N/runtime', './jj_rb_core'],
         if (o.response !== undefined && (capturing(cfg, 'response') || !ok))
           v[L.response] = util.clip(
             typeof o.response === 'string' ? o.response : util.canonical(o.response),
-            Number(cfg && cfg.payloadCap) || 4000);
+            Number(cfg && cfg.payloadCap) || 100000);
         if (o.payload) v[L.payload] = util.clip(o.payload, 100000);
 
         if (o.errorClass) v[L.errorClass] = lid(C.LIST.errorClass, o.errorClass);
@@ -1178,7 +1196,7 @@ define(['N/https', 'N/record', 'N/search', 'N/runtime', './jj_rb_core'],
      */
     const captureBody = (body, cfg) => {
       if (util.blank(body)) return '';
-      const cap = Number(cfg && cfg.payloadCap) || 4000;
+      const cap = Number(cfg && cfg.payloadCap) || 100000;
       return util.clip(typeof body === 'string' ? body : util.canonical(body), cap);
     };
 
@@ -1360,7 +1378,7 @@ define(['N/https', 'N/record', 'N/search', 'N/runtime', './jj_rb_core'],
     const recordNoCall = (o) => {
       const { entry, unit, cfg } = o;
       const status = o.status || C.STATUS.CLOSED_NO_ACTION;
-      const isOpen = String(status).indexOf('Open') === 0;
+      const isOpen = C.OPEN_STATUSES.indexOf(status) !== -1;   // see recordInbound
 
       // ══ THE RULE, ENFORCED ═══════════════════════════════════════════════
       //
@@ -1745,6 +1763,11 @@ define(['N/https', 'N/record', 'N/search', 'N/runtime', './jj_rb_core'],
         'Content-Type': cfg.contentType || 'application/x-www-form-urlencoded',
         'Accept': 'application/json'
       };
+      // Stored on the log row by closeCall. Redacted here, at the one place
+      // that knows which header carries the credential, so no exit path can
+      // write a raw secret. Set before the auth try/catch: a NO_SECRET
+      // failure still wants the headers that were about to be sent.
+      logRec.redactedHeaders = redactHeaders(headers, cfg);
       try {
         // headers[cfg.authHeader || 'Authorization'] = secureValue(cfg);
         headers[cfg.authHeader || 'Authorization'] = String(cfg.secret || '');;
@@ -1820,7 +1843,7 @@ define(['N/https', 'N/record', 'N/search', 'N/runtime', './jj_rb_core'],
         httpStatus: status, durationMs: ms
       };
       if (capturing(cfg, 'response') || !ok)
-        closed.response = util.clip(res.body, Number(cfg.payloadCap) || 4000);
+        closed.response = util.clip(res.body, Number(cfg.payloadCap) || 100000);
       if (ok) {
         closed.uuid = parsed && (parsed.uuid || (parsed.data && parsed.data.uuid));
       } else if (!transportOk) {
